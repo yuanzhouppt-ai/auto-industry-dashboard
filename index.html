@@ -6,6 +6,8 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; frame-ancestors 'none'">
 <title>汽车行业资讯看板</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161916'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23F1F2ED'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2333523F' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23A2402F' stroke-width='1.2' stroke-dasharray='4 6'/%3E%3C/svg%3E">
 <style>
@@ -1577,6 +1579,9 @@ aside{display:flex;flex-direction:column;gap:16px;margin-top:26px}
 <div class="toast" id="toast"></div>
 
 <script>
+/* HTML 转义与 URL 白名单：DATA 文本统一经 esc() 后再拼 innerHTML，仅允许 http/https 链接，避免外部标题/链接注入 */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function safeUrl(u){u=String(u==null?"":u);return /^https?:\/\//i.test(u)?u:"#";}
 /* ===== 数据：本轮采集结果（采集时刻 2026-11-28 14:00） ===== */
 const REFRESH_TS="2026-12-01T14:00:00+08:00";
 const NEXT_TS="2026-12-01T16:00:00+08:00";
@@ -4575,23 +4580,25 @@ function render(){
            + '<span class="cnt">' + items.filter(x=>dayKey(new Date(x.ts))===key).length + ' 条</span>'
            + (isToday ? '<span class="today">TODAY</span>' : '') + '</div>';
     }
-    const catCls = {"重大事件":"cat-event","人物动态":"cat-people","延伸行业":"cat-ext","政策与数据":"cat-policy"}[it.cat];
+    const catMap = {"重大事件":"cat-event","人物动态":"cat-people","延伸行业":"cat-ext","政策与数据":"cat-policy"};
+    const catCls = catMap[it.cat] || "";
+    const artUrl = safeUrl(it.url);
     html += '<article class="item">'
-      + '<div class="tm">' + hhmm(d) + '</div>'
+      + '<div class="tm">' + esc(hhmm(d)) + '</div>'
       + '<div class="body">'
-      +   '<div class="meta"><span class="cat ' + catCls + '">' + it.cat + '</span>'
-      +     (it.tags||[]).map(t=>'<span class="tag">'+t+'</span>').join('')
-      +     '<span class="src">' + it.src + '</span></div>'
-      +   '<h3>' + it.title + '</h3>'
-      +   '<p class="sum">' + it.sum + '</p>'
-      +   '<p class="impact"><b>影响判断</b> ' + it.imp + '</p>'
+      +   '<div class="meta"><span class="cat ' + esc(catCls) + '">' + esc(it.cat) + '</span>'
+      +     (it.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')
+      +     '<span class="src">' + esc(it.src) + '</span></div>'
+      +   '<h3>' + esc(it.title) + '</h3>'
+      +   '<p class="sum">' + esc(it.sum) + '</p>'
+      +   '<p class="impact"><b>影响判断</b> ' + esc(it.imp) + '</p>'
       +   '<div class="foot">'
       +     (it.verified==="ok"
               ? '<span class="badge b-ok">原文时间已核</span>'
               : '<span class="badge b-pend">待确认 · 单一信源</span>')
-      +     '<span class="age">' + ageText(it.ts) + ' · 收录于 ' + it.seen + '</span>'
-      +     '<a class="link" href="' + it.url + '" target="_blank" rel="noopener">查看原文</a>'
-      +     '<div class="src-url">原文 ' + it.url + '</div>'
+      +     '<span class="age">' + esc(ageText(it.ts)) + ' · 收录于 ' + esc(it.seen) + '</span>'
+      +     '<a class="link" href="' + esc(artUrl) + '" target="_blank" rel="noopener">查看原文</a>'
+      +     '<div class="src-url">原文 ' + esc(artUrl) + '</div>'
       +   '</div>'
       + '</div></article>';
   });
@@ -4727,12 +4734,13 @@ function renderCols(){
     const box = document.getElementById("col-"+t);
     document.getElementById("c-"+t).textContent = all.length + " 条";
     if(!all.length){ box.innerHTML = '<div class="col-empty">本期暂无，下一轮继续采集。</div>'; return; }
-    box.innerHTML = all.slice(0,4).map(i =>
-      '<a class="col-row" href="' + i.url + '" target="_blank" rel="noopener">'
-      + '<div><span class="when">' + fmt(new Date(i.ts)) + ' ' + hhmm(new Date(i.ts)) + '</span>'
-      + '<span class="ct">' + i.title + '</span></div>'
-      + '<div class="cs">' + i.sum + '</div></a>'
-    ).join("");
+    box.innerHTML = all.slice(0,4).map(function(i){
+      const colUrl = safeUrl(i.url);
+      return '<a class="col-row" href="' + esc(colUrl) + '" target="_blank" rel="noopener">'
+        + '<div><span class="when">' + esc(fmt(new Date(i.ts)) + " " + hhmm(new Date(i.ts))) + '</span>'
+        + '<span class="ct">' + esc(i.title) + '</span></div>'
+        + '<div class="cs">' + esc(i.sum) + '</div></a>';
+    }).join("");
   });
 }
 document.querySelectorAll(".col h4").forEach(h=>{
