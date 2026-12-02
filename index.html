@@ -4703,11 +4703,7 @@ function render(){
       +     '<span class="src">' + esc(it.src) + '</span></div>'
       +   '<h3>' + esc(it.title) + '</h3>'
       +   '<p class="sum">' + esc(it.sum) + '</p>'
-      +   '<p class="impact"><b>影响判断</b> ' + esc(it.imp) + '</p>'
       +   '<div class="foot">'
-      +     (it.verified==="ok"
-              ? '<span class="badge b-ok">原文时间已核</span>'
-              : '<span class="badge b-pend">待确认 · 单一信源</span>')
       +     '<span class="age">' + esc(ageText(it.ts)) + ' · 收录于 ' + esc(it.seen) + '</span>'
       +     '<a class="link" href="' + esc(artUrl) + '" target="_blank" rel="noopener">查看原文</a>'
       +     '<div class="src-url">原文 ' + esc(artUrl) + '</div>'
