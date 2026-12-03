@@ -181,6 +181,17 @@ aside{display:flex;flex-direction:column;gap:16px;margin-top:26px}
 .people-sec[open]>summary .arrow{transform:rotate(90deg)}
 .people-body{padding:12px 16px 16px}
 .people-note{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px;padding:8px 10px;background:rgba(138,106,31,.06);border-left:2px solid var(--amber)}
+.people-changes{margin:0 0 14px;padding:10px 12px;background:rgba(22,25,22,.03);border:1px solid var(--line);border-radius:3px}
+.people-changes>h3{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--brick);margin:0 0 8px;font-weight:600}
+.people-changes>h3 em{font-style:normal;color:var(--muted);margin-left:6px}
+.people-changes ul{margin:0;padding:0;list-style:none}
+.people-changes li{font-size:12px;line-height:1.65;color:var(--ink-2);padding:3px 0;border-bottom:1px dashed var(--line)}
+.people-changes li:last-child{border-bottom:0}
+.people-changes .pc-date{font-family:var(--mono);font-size:10.5px;color:var(--brick);margin-right:6px;font-weight:600}
+.people-changes .pc-org{font-weight:600;color:var(--ink);margin-right:4px}
+.people-changes .pc-flag{font-family:var(--mono);font-size:9.5px;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.people-changes a{color:var(--pine);text-decoration:none;border-bottom:1px solid rgba(51,82,63,.35);font-size:11px;margin-left:4px}
+.people-changes a:hover{color:var(--brick);border-color:rgba(162,64,47,.5)}
 .people-group{margin-bottom:14px}
 .people-group:last-child{margin-bottom:0}
 .people-group>h3{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--pine);margin:0 0 8px;
@@ -245,7 +256,7 @@ aside{display:flex;flex-direction:column;gap:16px;margin-top:26px}
     </button>
     <div class="rf-pop" id="rfPop" hidden>
       <h5>刷新方式</h5>
-      <p><b>网页是发布快照。</b>数据由自动任务 07:00—23:00 每两小时采一次，点按钮只能重载这一版，无法在浏览器里发起采集与发布。</p>
+      <p><b>网页是发布快照。</b>数据由自动任务在 08:00 / 12:00 / 20:00 每天采集三次，点按钮只能重载这一版，无法在浏览器里发起采集与发布。</p>
       <button id="rfReload">取回最新采集版本</button>
       <button id="rfCopy">复制「刷新看板」指令</button>
       <span class="rf-note">回到对话粘贴发送，即可立刻重采</span>
@@ -270,382 +281,461 @@ aside{display:flex;flex-direction:column;gap:16px;margin-top:26px}
   <details class="people-sec" id="peopleSec">
     <summary>
       <h2>核心人物图谱 · 车企高管动态跟踪</h2>
-      <span class="cnt">56家车企 · CEO/CTO/采购/研究院</span>
+      <span class="cnt">56家车企 · 近30天人事变动 7 条</span>
       <span class="arrow">▶</span>
     </summary>
     <div class="people-body">
-      <p class="people-note">本表为公开信息整理，覆盖国内自主、合资、海外、华为车BU、商用车共56家车企的关键岗位负责人。用于跟踪各位高管的招聘、采购、人事变动与公开发言。标注「待查」的为公开渠道未具名披露，后续跟踪中补充。</p>
+      <p class="people-note">本表为公开信息整理，覆盖国内自主、合资、海外、华为车BU、商用车共56家车企的关键岗位负责人，用于跟踪招聘、采购、人事变动与公开发言。每轮新闻采集时同步校正：凡涉及在册车企关键岗位的任免、离任、代管，直接改表并加「变动日期」角标；尚未拿到官方口径的以「待确认」标注。标注「待查」的为公开渠道未具名披露。最近一次同步：2026-12-03。</p>
+      <div class="people-changes">
+        <h3>近 30 天人事变动 <em>7 条</em></h3>
+        <ul>
+          <li><span class="pc-date">12-03</span><span class="pc-org">ACEA（欧洲汽车制造商协会）</span> 董事会选举 Stellantis CEO 安东尼奥·菲洛萨（Antonio Filosa）任主席，2027-01-01 生效，接替康林松（Ola Källenius），任期一年可连任一次 <span class="pc-flag">原文时间已核</span> <a href="https://live.euronext.com/en/financial-news/european-automakers-body-elects-stellantis-ceo-filosa-president-2027" target="_blank" rel="noopener">原文</a></li>
+          <li><span class="pc-date">12-02</span><span class="pc-org">长安汽车</span> 张晓宇卸任执行副总裁、改任党委副书记；贺刚升执行副总裁，胡铁刚任副总裁（董事会公告 2026-100） <span class="pc-flag">原文时间已核·分管待确认</span> <a href="https://finance.sina.com.cn/stock/zqgd/2026-12-02/doc-inkatvvc2623928.shtml" target="_blank" rel="noopener">原文</a></li>
+          <li><span class="pc-date">11-30</span><span class="pc-org">现代/起亚</span> 共同代表理事更换：CFO 李昇祚接任、崔英一辞任，郑义宣—Muñoz—李昇祚三人体制维持 <span class="pc-flag">原文时间已核</span> <a href="https://englishdart.fss.or.kr/dsbh001/main.do?rcpNo=20261130800361" target="_blank" rel="noopener">原文</a></li>
+          <li><span class="pc-date">11-27</span><span class="pc-org">时代电气</span> 董事长李东林辞任、尚敬接任（中车株洲所内部调任，控制权未变），车规半导体供应链 <span class="pc-flag">原文时间已核</span> <a href="https://data.eastmoney.com/notices/detail/688187/AN202611271832113409.html" target="_blank" rel="noopener">原文</a></li>
+          <li><span class="pc-date">11-27</span><span class="pc-org">一汽奔腾</span> 王立军接棒孔德军任总经理（工商备案 11-12，11-27 首次报道，无官方公告） <span class="pc-flag">待确认·工商备案</span></li>
+          <li><span class="pc-date">11-26</span><span class="pc-org">现代汽车集团</span> 社长团人事：现代、起亚 CEO 留任；摩比斯白哲胜、Transys 朴灿英、Engineering 罗泰俊、Kepco 柳지한分任代表，李圭锡、朱宇正退任顾问 <span class="pc-flag">原文时间已核</span> <a href="https://m.newspim.com/news/view/20261126000348" target="_blank" rel="noopener">原文</a></li>
+          <li><span class="pc-date">11-26</span><span class="pc-org">佛吉亚海拉</span> 中国电子事业部换帅：万千（Stephen Wan）2027-01-01 接替退休的白斌毅，进入集团电子事业部执行董事会 <span class="pc-flag">原文时间已核</span> <a href="http://autonews.gasgoo.com/articles/news/personnel-changes-forvia-hella-china-electronics-business-changes-leadership-stephen-wan-to-succeed-bai-binyi-2126556411479646209" target="_blank" rel="noopener">原文</a></li>
+        </ul>
+      </div>
       <div class="people-group">
 <h3>国内自主整车集团（17家）</h3>
 <table class="people-table">
 <thead><tr><th>车企</th><th>CEO/董事长</th><th>CTO/研发负责人</th><th>采购一号位</th><th>研究院/技术中心</th></tr></thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td class="car">比亚迪</td>
 <td class="role">王传福（董事长兼总裁）</td>
 <td class="role">廉玉波（首席科学家/汽车总工程师/工程院院长，院士）</td>
 <td class="role">王渤（供应链管理公司总经理）</td>
 <td class="role">杨冬生（高级副总裁/汽车新技术研究院院长）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">吉利汽车</td>
 <td class="role">淦家阅（行政总裁）；安聪慧（董事会主席）</td>
 <td class="role">李传海（集团副总裁/研究院院长=CTO）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">李传海（兼）</td>
-</tr><tr>
-<td class="car">长安汽车</td>
+</tr>
+<tr>
+<td class="car">长安汽车<span class="tag-mini">12-02</span></td>
 <td class="role">赵非（董事长）；叶沛（总裁）</td>
-<td class="role">张晓宇（执行副总裁，分管研发）</td>
+<td class="role">张晓宇（执行副总裁，分管研发）<span class="tag-mini">12-02</span></td>
 <td class="role">韩宛霓（采购中心副总工程师）</td>
 <td class="role">詹樟松（前瞻技术研究院总经理）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">长城汽车</td>
 <td class="role">魏建军（董事长）；穆峰（总经理）</td>
 <td class="role">吴会肖（CTO）</td>
 <td class="role">赵国庆（副董事长/COO/首席供应链官）</td>
 <td class="role">张凯（车辆安全工程研究院院长）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">奇瑞汽车</td>
 <td class="role">尹同跃（董事长）；张贵兵（常务副总裁）</td>
 <td class="role">高新华（执行副总裁/研发总院院长=CTO）</td>
 <td class="role">王洪（全球采购中心副总监）</td>
 <td class="role">徐有忠（研发总院副院长）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">上汽集团</td>
 <td class="role">王晓秋（董事长）；贾健旭（总裁）</td>
 <td class="role">祖似杰（副总裁/总工程师/研发总院院长）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">邵景峰（研发总院总设计师）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">广汽集团</td>
 <td class="role">冯兴亚（董事长）；閤先庆（总经理）</td>
 <td class="role">吴坚（广汽研究院院长）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">梁伟强（平台技术研究院院长）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">北汽集团</td>
 <td class="role">张建勇（董事长）；常瑞（总经理）</td>
 <td class="role">郑新芬（研究总院副院长）</td>
 <td class="role">李森（采购中心主任/研究总院院长）</td>
 <td class="role">徐峰（研究总院执行院长）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">东风汽车</td>
 <td class="role">杨青（董事长）；冯长军（总经理）</td>
 <td class="role">尤峥（副总经理，分管科技）</td>
 <td class="role">徐斌（集采分公司负责人）</td>
 <td class="role">冯超（研发总院智能化总工程师）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">中国一汽</td>
 <td class="role">邱现东（董事长）；刘亦功（总经理）</td>
 <td class="role">蒋文虎（研发总院院长）</td>
 <td class="role">田海峰（采购中心负责人）</td>
 <td class="role">朱学武（研发总院技术创新管理部部长）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">蔚来</td>
 <td class="role">李斌（创始人/董事长/CEO）</td>
 <td class="role">周欣（执行副总裁/产品委员会主席）</td>
 <td class="role">沈峰（执行VP，即将退休）；李斌直管</td>
 <td class="role">周欣（兼）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">小鹏汽车</td>
 <td class="role">何小鹏（董事长/CEO）；王凤英（总裁）</td>
 <td class="role">刘先明（通用智能中心负责人）</td>
 <td class="role">王凤英统筹</td>
-<td class="role">待查</td>
-</tr><tr>
+<td class="role na">待查</td>
+</tr>
+<tr>
 <td class="car">理想汽车</td>
 <td class="role">李想（创始人/董事长/CEO）；马东辉（总裁）</td>
 <td class="role">谢炎（CTO，原华为终端OS部部长）</td>
 <td class="role">孟庆鹏（供应链副总裁）</td>
 <td class="role">谢炎（兼）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">零跑汽车</td>
 <td class="role">朱江明（创始人/董事长/CEO）</td>
 <td class="role">周洪涛（高级VP，自动驾驶）；曹力（整车）；巫存（电驱）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">朱江明直管</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">小米汽车</td>
 <td class="role">雷军（创始人/董事长/CEO）</td>
 <td class="role">胡峥楠（集团副总裁/汽车部CTO）</td>
 <td class="role">李肖爽（汽车副总裁，供应链）</td>
 <td class="role">胡峥楠（兼）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">赛力斯</td>
 <td class="role">张兴海（集团董事长）；尹先知（总裁）</td>
 <td class="role">周林（副总裁/CTO）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">周林（兼）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">江汽集团</td>
 <td class="role">项兴初（党委书记/董事长/总经理）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-</tr></tbody>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+</tr>
+</tbody>
 </table>
-</div><div class="people-group">
+</div>
+      <div class="people-group">
 <h3>新势力尾部（5家）</h3>
 <table class="people-table">
 <thead><tr><th>车企</th><th>CEO/董事长</th><th>CTO/研发负责人</th><th>采购一号位</th><th>研究院/技术中心</th></tr></thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td class="car">哪吒汽车</td>
 <td class="role">方运舟（创始人/董事长，兼CEO）</td>
 <td class="role">常冰（副总裁兼设计中心总经理）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">公司破产重整中</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">合创汽车</td>
 <td class="role">杨颖（CEO）；王会普（法定代表人）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">启境汽车完成10亿元增资</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">极越汽车</td>
 <td class="role">夏一平（CEO/法定代表人）；周毅（董事长）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">百度+吉利联合研发</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">深蓝汽车</td>
 <td class="role">邓承浩（执行副总裁，兼董事长）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">长安子公司</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">阿维塔</td>
 <td class="role">陈卓（总裁）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">长安子公司</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table>
-</div><div class="people-group">
+</div>
+      <div class="people-group">
 <h3>合资车企（在华）（11家）</h3>
 <table class="people-table">
 <thead><tr><th>车企</th><th>CEO/董事长</th><th>CTO/研发负责人</th><th>采购一号位</th><th>研究院/技术中心</th></tr></thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td class="car">一汽-大众</td>
 <td class="role">陈彬（党委书记/总经理）</td>
 <td class="role">待查（Jost Kessels已调任Seat/Cupra）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-</tr><tr>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+</tr>
+<tr>
 <td class="car">上汽大众</td>
 <td class="role">吴赟（总经理，2026年8月新任）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-</tr><tr>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+</tr>
+<tr>
 <td class="car">广汽丰田</td>
 <td class="role">藤原宽行（总经理）；黄坚（执行副总经理）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">黄昱（采购部科长）</td>
-<td class="role">待查</td>
-</tr><tr>
+<td class="role na">待查</td>
+</tr>
+<tr>
 <td class="car">东风本田</td>
 <td class="role">土屋宣明（总经理）；曹东杰（执行副总经理）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">曹东杰牵头中国新能源战略室</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">广汽本田</td>
 <td class="role">森山克英（总经理）；林志斌（副总经理）</td>
 <td class="role">高洪祥（研发公司董事长）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">2026年7月合资续约</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">东风日产</td>
 <td class="role">关口勋（总经理）；马智欣（东风有限总裁）</td>
 <td class="role">江田博文（技术中心高级总监）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">赤石永一（日产全球CTO）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">上汽通用</td>
 <td class="role">徐平（总经理，2026年7月新任）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-</tr><tr>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+</tr>
+<tr>
 <td class="car">北京奔驰</td>
 <td class="role">严博霖（总裁兼CEO）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">庄睦德（在华研发负责人）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">华晨宝马</td>
 <td class="role">宝思齐/Birgit Boehm（总裁兼CEO）</td>
 <td class="role">RAINER FLORIAN PREUSS（沈阳技术中心董事长）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">Michele Melchiorre（技术与制造SVP）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">神龙汽车</td>
 <td class="role">吕海涛（副董事长/总经理）；程军（党委书记/副总经理）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">Stellantis执行副总裁奥立维</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">捷豹路虎中国</td>
 <td class="role">韩少帅/Tim Howard（CEO）；潘庆（全球采购董事兼中国区总裁）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">潘庆（兼全球采购董事）</td>
 <td class="role">巴柏德（全球CEO）</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table>
-</div><div class="people-group">
+</div>
+      <div class="people-group">
 <h3>海外车企全球（12家）</h3>
 <table class="people-table">
 <thead><tr><th>车企</th><th>CEO/董事长</th><th>CTO/研发负责人</th><th>采购一号位</th><th>研究院/技术中心</th></tr></thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td class="car">特斯拉</td>
 <td class="role">Elon Musk（CEO）；朱晓彤（汽车业务SVP）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-</tr><tr>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+</tr>
+<tr>
 <td class="car">丰田</td>
 <td class="role">近健太（社长/CEO，2026年4月起）</td>
 <td class="role">中嶋裕樹（副CTO）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">志賀武文（Chief Production Officer）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">大众集团</td>
 <td class="role">奥博穆/Oliver Blume（集团主席）；贝瑞德/Ralf Brandstätter（大众中国CEO）</td>
 <td class="role">吴博锐/Thomas Ulbrich（大众中国CTO/VCTC CEO）</td>
 <td class="role">Karsten Schnake（品牌集团采购董事）</td>
 <td class="role">Thomas Schmall（技术/电池董事）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">宝马集团</td>
 <td class="role">聂科维/Milan Nedeljković（董事长）</td>
 <td class="role">Dr. Joachim Post（研发董事）</td>
 <td class="role">Dr. Nicolai Martin（采购董事）</td>
 <td class="role">Mike Reichelt（新世代负责人）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">奔驰</td>
 <td class="role">Ola Källenius（董事长/CEO）</td>
 <td class="role">Jörg Burzer（CTO/研发与采购董事）</td>
 <td class="role">Jörg Burzer（兼）</td>
 <td class="role">Michael Schiebe（生产/质量/供应链董事）</td>
-</tr><tr>
-<td class="car">Stellantis</td>
-<td class="role">Antonio Filosa（CEO）</td>
+</tr>
+<tr>
+<td class="car">Stellantis<span class="tag-mini">12-03</span></td>
+<td class="role">Antonio Filosa（CEO）<span class="tag-mini">12-03</span></td>
 <td class="role">Ned Curic（首席工程与技术官）</td>
 <td class="role">Monica Genovese（采购负责人）</td>
 <td class="role">Doug Ostermann（CFO）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">福特</td>
 <td class="role">Jim Farley（总裁/CEO）；Bill Ford（执行董事长）</td>
 <td class="role">Doug Field（首席EV/数字与设计官）</td>
 <td class="role">Lisa Drake（全球采购VP，2027年退休）</td>
 <td class="role">John Lawler（副董事长，2027年退休不补位）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">通用</td>
 <td class="role">Mary Barra（董事长/CEO）</td>
 <td class="role">Kent Helfrich（全球研发VP/CTO）</td>
 <td class="role">Shilpan Amin（全球首席采购与供应链官）</td>
 <td class="role">Sterling Anderson（全球产品SVP）</td>
-</tr><tr>
-<td class="car">现代/起亚</td>
-<td class="role">郑义宣/Euisun Chung（会长）</td>
+</tr>
+<tr>
+<td class="car">现代/起亚<span class="tag-mini">11-30</span></td>
+<td class="role">郑义宣/Euisun Chung（会长）<span class="tag-mini">11-30</span></td>
 <td class="role">Jihan Ryu（整车架构与集成中心负责人）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-</tr><tr>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+</tr>
+<tr>
 <td class="car">本田</td>
 <td class="role">三部敏宏（代表执行役社长/CEO）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">Mahito Shikama（首席转型官）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">沃尔沃汽车</td>
 <td class="role">Håkan Samuelsson（总裁/CEO）；Klaus Zellmer（2027年10月接任）</td>
 <td class="role">Alexander Petrofski（CTO，2026年8月新任）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">Michael Fleiss（首席战略与产品官）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">保时捷</td>
 <td class="role">Dr. Michael Leiters（CEO，2026年1月起）</td>
 <td class="role">Dr. Michael Steiner（研发董事，2026年10月卸任）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-</tr></tbody>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+</tr>
+</tbody>
 </table>
-</div><div class="people-group">
+</div>
+      <div class="people-group">
 <h3>华为车BU/鸿蒙智行（6家）</h3>
 <table class="people-table">
 <thead><tr><th>车企</th><th>CEO/董事长</th><th>CTO/研发负责人</th><th>采购一号位</th><th>研究院/技术中心</th></tr></thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td class="car">华为终端BG</td>
 <td class="role">余承东（华为常务董事/终端BG董事长）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">鸿蒙智行总负责人</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">引望公司（车BU）</td>
 <td class="role">靳玉志（华为高级副总裁/引望CEO）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">乾崑智驾搭载量超200万台</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">智界汽车</td>
 <td class="role">郭锐（CEO，2026年4月）；赵长江（执行董事/执行副总裁）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">奇瑞×华为</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">享界</td>
 <td class="role">马磊（享界事业部总裁）；郭东栋（享界事业部副总裁/超级工厂总经理）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">北汽×华为</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">尊界</td>
 <td class="role">项兴初（江汽董事长，亲自管尊界）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">江淮×华为</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">问界</td>
 <td class="role">张兴海/张正萍（赛力斯主导）</td>
 <td class="role">周林（赛力斯CTO）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">2026年9月专属专营模式</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table>
-</div><div class="people-group">
+</div>
+      <div class="people-group">
 <h3>商用车（5家）</h3>
 <table class="people-table">
 <thead><tr><th>车企</th><th>CEO/董事长</th><th>CTO/研发负责人</th><th>采购一号位</th><th>研究院/技术中心</th></tr></thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td class="car">中国重汽</td>
 <td class="role">刘正涛（董事长）；刘伟（总经理）；吕涛（济南卡车总经理，2026年11月新任）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">丁惟云（集团总工程师/汽车研究总院院长）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">一汽解放</td>
 <td class="role">李胜（党委书记/董事长）；于长信（总经理）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">王建宇（商用车开发院院长）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">东风商用车</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">李智（技术中心副中心长）；郭虎（技术总师）</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
 <td class="role">梁海波（D600平台技术总师）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">福田汽车</td>
 <td class="role">常瑞（董事长）</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">郭凤刚（工程研究总院常务副院长）</td>
-</tr><tr>
+</tr>
+<tr>
 <td class="car">宇通客车</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
-<td class="role">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
+<td class="role na">待查</td>
 <td class="role">李高鹏（新能源研究院院长，全国劳模）</td>
-</tr></tbody>
+</tr>
+</tbody>
 </table>
 </div>
     </div>
@@ -758,7 +848,7 @@ aside{display:flex;flex-direction:column;gap:16px;margin-top:26px}
       </section>
 
       <div class="footnote">
-        本看板由 AI 每两小时重新采集一次，条目按「事件发生时间」而非「抓取时间」排序。所有条目的时间均取自原文发布时间或官方渠道发布记录；无法核对原文的条目单独标为「待确认」，不计入重大事件判断。每张卡片下方直接列出完整原文地址，可复制后自行核对。
+        本看板由 AI 每天 08:00 / 12:00 / 20:00 重新采集，条目按「事件发生时间」而非「抓取时间」排序。所有条目的时间均取自原文发布时间或官方渠道发布记录；无法核对原文的条目单独标为「待确认」，不计入重大事件判断。每张卡片下方直接列出完整原文地址，可复制后自行核对。
       </div>
     </main>
 
@@ -1191,6 +1281,7 @@ aside{display:flex;flex-direction:column;gap:16px;margin-top:26px}
           <p><b>【R207（12-02 10:00）轮复查汇总】</b>窗口 08:00—10:00，本轮完成 4 组独立检索（重大事件与监管/召回、人物变动、供应链与海外市场、具身智能与延伸行业），并交叉市场监管总局召回栏目、工信部、乘联分会官方渠道与财联社/科创板日报当日早间电报。<b>本轮 DATA 新增 1 条（累计 433 条）</b>：上汽通用五菱、宁德时代、时代电服签署全面换电战略合作，官微公告公开披露 12-02 09:33、协议 12-01 在五菱总部签署；华境首款换电车型计划 2027 年二季度亮相，五菱扬光 L 换电版 2027 年初上市，五菱多款车型进入换电适配（充换电/生态合作，weight2）。其余候选甄别：①东风启辰汽车销售有限公司进入注销流程，中国经济网独家原始时间 12-01 20:27、东风日产 12-02 09:55 回应品牌不注销、售后质保由东风日产体系承接；事件原始时间早于本轮窗口，转延续线索，不补录 DATA。②未来动力 VLAI Robotics 连续完成天使/天使+/天使++三轮融资，科创板日报 09:12、投中网 09:35、盖世 09:53 交叉，金额未披露、天眼查轮次为 A 轮且未见公司官方公告，列入待确认。③小鹏 IRON 回应腿式机器人出口管制新规，称产品及关键监管指标符合新规、整机出口不受影响、2027 下半年全球交付；顾捷微博原文与官方口径未回溯、短链失效，列入待确认；63 号公告政策本体已由 R198 收录 DATA，不重复。④蔚来盘中跌逾 10%（财联社 10:03:33）系 R205/R206 已收录 Q3 财报与 Q4 指引后的二级市场反应，非新公司事件，排除。⑤起亚斯洛伐克工厂量产 20 周年、累计 570 万辆为常规运营里程碑，排除；小米 YU7 GT 涨价、各车型交付/预售类内容按产品类排除。官方渠道复查：samrdprc.org.cn 召回栏目直抓 HTTP 200，页面 MakeTime 12-01 20:21 为构建时间，机动车召回最新实体仍为 11-20 三批及更早旧备案，未见 12-01 夜间至 12-02 上午新挂国内召回批次；工信部装备工业一司最新汽车类仍为第 413 批公告（11-27）与第 414 批公示（11-25，公示期至 12-02），无 12-02 新增；乘联分会 11 月完整零售/批发/出口数据截至 10:00 尚未发布；发改委本轮无新汽车重大文件。待确认追踪：谭旭加入智元传闻、赵永坡/魏牌 CEO 传闻、高盛物理 AI 研报原文与时间、跃灵跃小灵预售落地、三星人形机器人 CES 传闻、问界 M6 换电版、零次方 Zerith、智能制造指南工信部原文/反馈截止、大众印度关税案 12-14 宣判、Ford Marshall LFP 电芯发运、NHTSA AEB 延期评论期维持；新增 VLAI 融资与小鹏 IRON 出口管制回应两项。下一轮 R208 于 12-02 12:00 执行，窗口 10:00—12:00。</p>
           <p><b>【R208（12-02 12:00）轮复查汇总】</b>窗口 10:00—12:00，本轮完成 4 组独立检索（重大事件与监管/召回、人物变动、供应链与海外市场、具身智能与延伸行业），并交叉市场监管总局召回栏目、工信部、乘联分会、发改委及当日财联社/科创板日报/证券时报等电报。<b>本轮 DATA 无新增（0 条，累计 433 条）</b>。候选甄别：①VinFast 约 3.7 亿美元收购奔驰/日产墨西哥 COMPAS 工厂为 R199 已收录官方公告的迟转（新浪 10:34、韩媒 12:55），不重复；②五菱/宁德时代换电网络与智慧运力平台为 R207 已收录换电战略合作的同事件跟进（腾讯/南都 11:53），不重复；③赵永坡/魏牌 CEO 传闻 11:59 i黑马/头条跟进，长城/魏牌仍无官方任免公告，维持待确认；④VLAI Robotics 11:59 经商学院杂志微博转科创板日报，轮次与投资方口径与 R207 一致，金额、估值、交割与公司官方公告仍未取得，维持待确认；⑤高盛物理 AI 研报 11:52 腾讯/九派财经转述，高盛报告原文、付费英文原件与精确发布时间仍未取得，维持待确认；⑥小鹏副总裁顾捷出口管制回应 09:31 证券时报 e公司跟进，原始事件与官方微博/新闻稿仍未回溯，维持待确认；⑦蔚来李斌大圆柱电芯明年 Q4 投产、2028 年电池包切换等表述来自 12-01 财报电话会，事件原始时间早于本轮窗口，不补录 DATA；⑧宁德时代 AH 股午盘下跌、蔚来/比亚迪/宁德时代港股午间普跌为二级市场行情与财报/指引后续反应，非公司重大事件，排除。官方渠道复查：samrdprc.org.cn 召回栏目最新机动车召回仍为 11-20 三批及更早旧备案，未见 12-02 新挂国内召回；工信部最新汽车类仍为第 413 批公告（11-27）与第 414 批公示（11-25，公示期至 12-02），无 12-02 新增；乘联分会 11 月完整零售/批发/出口数据截至 12:00 尚未发布；发改委本轮无新汽车重大文件。待确认追踪：谭旭加入智元、高盛研报、跃灵跃小灵、三星 CES 传闻、问界 M6 换电版、零次方 Zerith、智能制造指南、大众印度 12-14 宣判、Ford Marshall LFP、NHTSA AEB 延期、小鹏 IRON 出口管制回应、VLAI 融资与赵永坡传闻维持；下一轮 R209 于 14:00 执行，窗口 12:00—14:00。</p>
 
+          <p><b>【核心人物图谱改为随新闻滚动校正（12-03 11:0x 手工改造）】</b>原 56 家车企名册为 11-18 一次性整理、此后只增不改，导致已发生的任免不能反映。现改为「数据文件 + 渲染脚本」：名册 `核心人物名单.csv` 保留岗位，变动单独登记在 `people_changes.csv`（日期/主体/归属/变动摘要/表内车企/表内列/新任/原文链接/校验），由 `build_people.py` 渲染板块——表内单元格按变动覆盖并带「MM-DD」角标，板块顶部新增「近 30 天人事变动」清单（含原文链接与校验口径）。今后每轮采集到在册车企关键岗位的任免、离任、代管，直接写 CSV 后重跑脚本，不再手改表格。本次首批补录 7 条：12-03 ACEA 选 Stellantis CEO Filosa 任主席（2027-01-01 生效）；12-02 长安汽车张晓宇卸任执行副总裁、贺刚升执行副总裁（研发分管待核）；11-30 现代/起亚共同代表理事由李昇祚接任；11-27 一汽奔腾王立军接棒孔德军（工商备案，待确认）；11-27 时代电气董事长李东林辞任、尚敬接任；11-26 现代集团社长团人事；11-26 佛吉亚海拉中国电子事业部万千接替白斌毅。同时把刷新提示文案改为 08:00/12:00/20:00 每天三次。</p>
           <p><b>【R213（12-03 10:00）轮复查汇总】</b>窗口 12-03 08:00—10:15，本轮完成 5 组独立检索（重大事件与监管处罚/召回、人物变动、供应链与海外市场、具身智能与延伸行业、智驾与自动驾驶法规），并交叉工信部、市场监管总局召回栏目、乘联分会与财联社 12-03 汽车早报。<b>本轮 DATA 新增 6 条（累计 455 条）</b>：①ACEA 董事会选举 Stellantis CEO 安东尼奥·菲洛萨任主席，2027-01-01 生效、接替康林松（路透 12-02 17:03 CET，Sky TG24、Adnkronos 交叉）；②LG 新能源在俄亥俄 L-H 合资厂筹建 3 条本田混动方形电池组装线，2028Q3 量产，为其首个车用方形项目（韩国 the-today 06:46，LG 新能源仅确认招标进行中）；③NHTSA 局长称无方向盘无踏板车辆联邦法规「不久后」定稿，已就六项 FMVSS 提修订并上线 AVexemptions 页面（IT之家 09:11）；④推荐性国标《固态锂离子电池和电池组安全技术规范》定于 12-10 在京召开启动会（财联社 10:01、证券时报稿）；⑤匈牙利总理毛焦尔会见王传福后宣布比亚迪塞格德厂 2027 年投产、目标 30 万辆，要求全面遵守匈牙利与欧盟法规（其 Facebook 当地时间 12-02，新华社英文版、IT之家 10:02）；⑥成都越凡创新完成数亿元融资、成都国资组团入场（锦观新闻 10:09）。候选甄别：①长安汽车高管变更（12-02 18:37 公告 2026-100）R211 已收录，本轮中文财经媒体 10:01 复述，去重不录；②宁德时代×上汽通用五菱换电合作 12-01 签署、12-02 官宣，超窗且属既有多轮合作延续，不录；③上海公共充换电设施 2026-08-01 起强制 CCC 通知为 12-02 上海市交通委发布、且财联社同名早报实为 2025-12-03 旧版（cls.cn/detail/2217799），年份不符排除；④吉利 11 月销量 31.22 万辆、出口提前达成 100 万辆目标为 12-01 公告，超窗；⑤东风启辰销售公司注销、东风日产回应为 12-02 事件，超窗；⑥郑州氢能试点、乘联分会 11 月新能源批发 185 万辆、比亚迪 120km/h L3 牌照、沃尔沃 9—11 月销量、VinFast 三季报均为 12-02 事件，R212/R213 前序轮次已按窗口排除或已收录；⑦马斯克 X 转发擎天柱跑步视频、三星人形机器人双电池组传闻为 12-02 晚及无官方确认，不录；⑧中鼎股份、富临精工、一博科技等机器人概念股互动/订单属二级市场与常规披露，排除；⑨工信部四部门《关于进一步加强汽车产品创新设计和研发测试验证有关管理工作的通知（征求意见稿）》挂网日期为 10 月，超窗；⑩福特 2028 停产科隆（12-01）经澎湃 12-03 10:00 再发，事件超窗不补录。官方渠道复查：市场监管总局召回栏目本轮检索交叉未见 12-02 夜间至 12-03 上午新挂国内机动车召回批次（最新实体批次仍为 11-20 及更早；总局页面为 JS 动态渲染，直抓返回 146 字节壳）；工信部政策文件库 12-03 无新增汽车类公告（最新仍为 11-27 第 413 批），本轮汽车相关新动作集中在标准口（固态电池安全国标启动会）；乘联分会 12-03 无新发布；发改委本轮无新汽车文件。待确认追踪：本轮新增 2 项——LG 新能源本田方形电池线（单一韩媒信源）、越凡创新融资（单一地方媒体、金额与估值未披露）；既有赵永坡/魏牌 CEO 传闻、谭旭加入智元、问界换电版 M6、三星 CES、跃灵跃小灵、零次方 Zerith、Ford Marshall LFP、NHTSA AEB 延期、大众印度 12-14 宣判均维持。下一轮 R214 于 2026-12-03 12:00 执行，窗口 10:00—12:00。</p>
           <p><b>【R212（12-03 08:00）轮复查汇总·晨间轮回看 12 小时】</b>窗口 12-02 20:00—12-03 08:00，本轮完成 5 组独立检索（重大事件与监管处罚/召回、人物变动、供应链与海外市场、具身智能与延伸行业、电池与智驾芯片），并交叉工信部、市场监管总局召回中心、乘联分会与财联社 12-03 汽车早报。<b>本轮 DATA 新增 2 条（累计 449 条）</b>：①工信部 12-02 公示《人形机器人 电气安全要求》等 9 项强制性国标制修订计划，《伦理设计要求》明确开机身份提示、情感模式一键关闭、生物特征加密、报废数据不可逆销毁，公示期 12-03—12-09（工信部科技司公示，新华社 12-02 21:23 电）；②特斯拉据报放弃 AI4.5 车载芯片，内存带宽不达标、内存由 32GB 下调至 24GB 后马斯克拍板终止，替代方案需从 Optimus 的 AI5/AI6 改款（The Information 美东 12-02，财联社 08:37、界面 09:04）。本轮窗口内可核事件偏少，按「宁少勿滥」未凑数。候选甄别：①福特 2028 年 6 月停产科隆整车生产、2300 岗位、22 亿美元税前成本（福特 12-01 底特律宣布，12-02 中文媒体集中转述）事件为 12-01，超窗不录；②VinFast 3.7 亿美元收购奔驰日产墨西哥 COMPAS 工厂（11-30 公告，12-01—12-02 中文转述）超窗；③大众与埃森哲组建 AI 工程合资、埃森哲收购 IAV 70% 股权（11-30 双方官宣）超窗；④日本国土交通省拟修法将自动驾驶召回责任延伸至软件开发商、拟 2027 年 1 月提交国会（11-30 MLIT 公布）超窗；⑤SK On 再获大众电池追加订单、约 1000 亿韩元（The Elec 11-30）超窗；⑥奔驰与 Meta 合作把 AI 眼镜接入 MB.OS（奔驰 12-01 官宣）超窗；⑦韩国国土部 18 款 94,584 辆召回（含现代 Porter2 EV 30,906、起亚 Bongo3 EV 21,822 转向柱进水）本轮韩媒 12-03 复述，但看板已于 12-02 15:39 收录，去重不录；⑧新浪 7×24 快讯栏 12-03 出现「南京汽车集团召回依维柯 Turbo Daily 62 辆」，回溯总局原文为 2024-01-19 备案旧闻，年份不符排除；⑨郑州氢能综合应用试点征求意见为 12-02 上午发布，超窗；⑩宁德时代 12-02 累计回购 2615.93 万股、耗资 68.1 亿元属资本动作，不录；⑪路透称某中国新能源车企就收购法国摩泽尔省整车厂独家谈判（海外网 12-02 17:46 转述），未点名、无原文时间，暂不录。官方渠道复查：市场监管总局召回中心 12-03 无新增国内汽车召回公告（最新实体仍为 11-20 三批）；工信部除上述 9 项强标公示外无新增汽车类文件；乘联分会 11 月新能源批发预估 185 万辆（12-02 发布，已属昨日窗口口径）；发改委本轮无新汽车文件。待确认追踪：本轮无新增待确认项；VLAI 融资已于 R211 关闭；赵永坡/魏牌 CEO 传闻、谭旭加入智元、问界换电版 M6、三星 CES、跃灵跃小灵、零次方 Zerith、Ford Marshall LFP、NHTSA AEB 延期、大众印度 12-14 宣判均维持。下一轮 R213 于 2026-12-03 10:00 执行，窗口 08:00—10:00。</p>
           <p><b>【R211（12-02 20:00）轮复查汇总·今日末轮】</b>窗口 18:00—20:00，本轮完成 4 组独立检索（重大事件与监管处罚/召回、人物变动、供应链与海外市场、具身智能与延伸行业），并交叉工信部、市场监管总局召回栏目、乘联分会与财联社汽车大新闻电报。<b>本轮 DATA 新增 4 条（累计 447 条）</b>：①北京印发《绿色低碳产业发展实施方案（2026—2030年）》，把固态、钠离子、液流电池与超级电容、飞轮储能列入技术验证与示范应用，并提储能关键零部件制造能力落地（财联社 19:38 电报，36氪 19:48、网易 19:50）；②VinFast 三季度营收 12.5 亿美元、电动车交付 82,580 辆，四季度印度/印尼产能由 5 万辆提至 10 万辆，菲律宾 CKD 厂初期 5 万辆、2028 投产（财联社 19:08）；③未来动力 VLAI Robotics 连融天使、天使+、天使++ 三轮，南山战新投、瑞穗力合、奇绩创坛入局，X1/L1/K1 一年累计出货近千台（北京商报 18:51）；④长安汽车第十届董事会第六次会议通过高管变更，张晓宇卸任执行副总裁改任党委副书记，贺刚升执行副总裁、胡铁刚任副总裁（公告 2026-100，财菁在线 18:37、观点网 18:42、财中社 19:13）。候选甄别：①工信部《汽车改装管理办法（征求意见稿）》人民日报客户端 19:47 复盘，回溯工信部原文为 2026-11-13 15:14 发布、12-12 截止反馈，非今日，排除；②奔驰 S/E 级共 25,595 辆召回 12-02 起实施，但总局公告原文为 06-26 备案批次，仅实施日跨窗，不录；③地平线余凯（12-01 微博）、蔚来李斌（12-01 财报会）就智驾芯片供应发声，车东西 19:51 综述，事件为 12-01，超窗；④智元估值讨论（中新经纬 19:46）、逐际动力 LIMX DAY（财联社 19:49，仅「近日」）无确切今日时间，排除；⑤宁德时代 12-02 回购 329.8 万股、耗资约 7 亿元（19:24）属资本动作非产业事件，不录；⑥网传「财联社汽车早报 12-03」所载上海充换电 CCC 通知、小米累计交付 50 万台，页面实为 2025-12-03 旧闻，年份不符已排除。官方渠道复查：市场监管总局召回栏目 12-02 无新增国内批次公告（最新实体仍为 11-20 三批）；工信部装备工业一司无新增汽车类文件；乘联分会 11 月周度数据未发布、月度完整数据待 12-08 前后；发改委本轮无新汽车文件。待确认追踪：VLAI 融资已由北京商报 18:51 报道确认并收录，该项关闭；赵永坡/魏牌 CEO 传闻、谭旭加入智元、问界换电版 M6、机器科学（已关闭）、三星 CES、跃灵跃小灵、零次方 Zerith、Ford Marshall LFP、NHTSA AEB 延期、大众印度 12-14 宣判均维持。下一轮 R212 于 2026-12-03 08:00 执行，回看前 12 小时（12-02 20:00—12-03 08:00）。</p>
